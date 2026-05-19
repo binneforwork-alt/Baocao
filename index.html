@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo TikTok – LOHO HOUSE | Tuần 11–17/05/2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:       #FAF7F2;
+  --surface:  #FFFFFF;
+  --surface2: #F5EFE6;
+  --border:   #E8DECE;
+  --brown:    #3D2B1F;
+  --brown2:   #6B4C35;
+  --accent:   #C4956A;
+  --accent2:  #E8C4A0;
+  --green:    #5C8A6B;
+  --red:      #C0614B;
+  --text:     #2C1F14;
+  --text2:    #7A6555;
+  --text3:    #B09A86;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #3D2B1F 0%, #6B4C35 60%, #C4956A 100%);
+  padding: 40px 48px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.header-left h1 { font-size: 28px; font-weight: 700; color: #FAF7F2; letter-spacing: -0.5px; }
+.header-left .sub { font-size: 13px; color: #D4B896; margin-top: 4px; font-weight: 400; }
+.header-right { text-align: right; }
+.header-right .week { font-size: 13px; color: #E8C4A0; font-weight: 500; letter-spacing: 0.5px; }
+.header-right .generated { font-size: 11px; color: #B09A86; margin-top: 2px; }
+.logo-pill {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px; font-weight: 600; color: #FAF7F2;
+  margin-bottom: 10px; letter-spacing: 1px;
+}
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 32px 64px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 36px 0 16px;
+  padding: 14px 20px;
+  background: var(--brown);
+  border-radius: 12px;
+  color: #FAF7F2;
+}
+.section-header .icon { font-size: 20px; }
+.section-header h2 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; flex: 1; }
+.section-header .meta { font-size: 11px; color: var(--accent2); font-weight: 400; }
+
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--accent);
+  margin: 20px 0 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── KPI CARDS ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+}
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--accent); border-radius: 14px 14px 0 0;
+}
+.kpi-card.green::before { background: var(--green); }
+.kpi-card.brown::before { background: var(--brown2); }
+.kpi-card.red::before   { background: var(--red); }
+
+.kpi-label { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+.kpi-value { font-size: 26px; font-weight: 700; color: var(--brown); line-height: 1.1; margin-bottom: 8px; }
+.kpi-value span { font-size: 14px; font-weight: 500; }
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+}
+.badge.up   { background: #EBF5EE; color: var(--green); }
+.badge.down { background: #FAEAE7; color: var(--red); }
+.badge.neu  { background: var(--surface2); color: var(--text2); }
+.kpi-note { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+/* ── CHART ── */
+.chart-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px; margin-bottom: 20px;
+}
+.chart-card h3 { font-size: 15px; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
+.chart-sub { font-size: 12px; color: var(--text3); margin-bottom: 20px; }
+.chart-wrap { position: relative; height: 240px; }
+
+/* ── TABLE ── */
+.table-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px; margin-bottom: 20px;
+}
+.table-card h3 { font-size: 15px; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
+.table-sub { font-size: 12px; color: var(--text3); margin-bottom: 16px; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; padding: 10px 12px;
+  font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: 0.3px; text-transform: uppercase;
+  border-bottom: 1px solid var(--border); background: var(--surface2); border-radius: 6px;
+}
+td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid #F0E8DC; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.highlight-day td { background: #FFF8F1; }
+
+.rank {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 11px; font-weight: 700;
+  background: var(--surface2); color: var(--text2);
+}
+.rank.gold   { background: #FFF3CD; color: #B7791F; }
+.rank.silver { background: #F0F0F0; color: #718096; }
+.rank.bronze { background: #FEF3E8; color: #C4956A; }
+
+.video-link {
+  color: var(--brown2); font-weight: 500; text-decoration: none;
+  display: flex; align-items: center; gap: 5px;
+}
+.video-link:hover { color: var(--accent); text-decoration: underline; }
+.link-icon { font-size: 10px; opacity: 0.6; }
+
+.series-tag {
+  display: inline-block; padding: 1px 7px; border-radius: 10px;
+  font-size: 10px; font-weight: 600; margin-right: 4px; vertical-align: middle;
+}
+.tag-series { background: #EBF5EE; color: var(--green); }
+.tag-product { background: #FEF3E8; color: #C4956A; }
+.tag-short   { background: #EEF2FF; color: #4F46E5; }
+.tag-edu     { background: #FFF0E5; color: var(--red); }
+
+/* ── TWO/THREE COL ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+/* ── LIVE CARDS ── */
+.live-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.live-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px;
+}
+.live-badge {
+  display: inline-flex; align-items: center;
+  background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 9px; border-radius: 20px; margin-bottom: 10px;
+}
+.live-card h4 { font-size: 15px; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
+.live-date { font-size: 12px; color: var(--text3); margin-bottom: 14px; }
+.live-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.live-stat-item {
+  background: var(--surface2); border-radius: 10px;
+  padding: 10px 8px; text-align: center;
+}
+.live-stat-value { font-size: 18px; font-weight: 700; color: var(--brown); }
+.live-stat-label { font-size: 10px; color: var(--text3); margin-top: 2px; }
+.live-highlight {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface2); border-radius: 10px; padding: 12px 16px;
+  margin-top: 12px;
+}
+.gmv-amount { font-size: 22px; font-weight: 700; color: var(--brown); }
+.gmv-label  { font-size: 11px; color: var(--text3); }
+
+/* ── INFO BOX ── */
+.info-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px;
+}
+.info-box h3 { font-size: 14px; font-weight: 600; color: var(--brown); margin-bottom: 14px; }
+
+.source-item { margin-bottom: 10px; }
+.source-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.source-name { color: var(--text2); font-weight: 500; }
+.source-pct  { color: var(--brown); font-weight: 700; }
+.source-track { height: 6px; background: var(--surface2); border-radius: 6px; overflow: hidden; }
+.source-fill  { height: 100%; background: var(--accent); border-radius: 6px; }
+.source-fill.s2 { background: var(--brown2); }
+.source-fill.s3 { background: #8BA89F; }
+.source-fill.s4 { background: var(--accent2); }
+
+/* ── ASSESSMENT ── */
+.assess-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px; margin-bottom: 20px;
+}
+.assess-card h3 { font-size: 15px; font-weight: 600; color: var(--brown); margin-bottom: 16px; }
+.assess-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.assess-item { display: flex; gap: 12px; padding: 14px; background: var(--surface2); border-radius: 10px; }
+.assess-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.assess-content h5 { font-size: 13px; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
+.assess-content p  { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* ── ACTIONS ── */
+.actions-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px; margin-bottom: 20px;
+}
+.actions-card h3 { font-size: 15px; font-weight: 600; color: var(--brown); margin-bottom: 16px; }
+.action-list { display: flex; flex-direction: column; gap: 10px; }
+.action-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 10px; background: var(--surface2); }
+.action-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.action-content h5 { font-size: 13px; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
+.action-content p  { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.action-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 10px; font-weight: 700; margin-bottom: 6px;
+}
+.action-tag.video   { background: #EBF5EE; color: var(--green); }
+.action-tag.live    { background: #FAEAE7; color: var(--red); }
+.action-tag.shop    { background: #FEF3E8; color: #C4956A; }
+.action-tag.content { background: #EEF2FF; color: #4F46E5; }
+
+/* ── PRODUCT ROW ── */
+.product-row { display: flex; flex-direction: column; gap: 2px; }
+.tag {
+  display: inline-block; padding: 1px 7px; border-radius: 8px;
+  font-size: 10px; font-weight: 600; width: fit-content;
+  background: var(--surface2); color: var(--text2);
+}
+
+/* ── SUMMARY ROW ── */
+.summary-row {
+  display: flex; gap: 16px; margin-bottom: 20px;
+}
+.summary-box {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.summary-icon { font-size: 28px; }
+.summary-label { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.summary-val { font-size: 22px; font-weight: 700; color: var(--brown); }
+.summary-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 24px;
+  font-size: 11px; color: var(--text3); border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-pill">LOHO HOUSE</div>
+    <h1>Báo Cáo Hoạt Động TikTok</h1>
+    <div class="sub">@lohooffice · Tổng hợp từ TikTok Studio, TikTok Shop & LIVE Analytics</div>
+  </div>
+  <div class="header-right">
+    <div class="week">TUẦN 11–17/05/2026</div>
+    <div class="generated">Tạo ngày 18/05/2026</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════════════
+     I. TỔNG QUAN
+══════════════════════════════════════════════════════════ -->
+<div class="section-header" style="margin-top:0">
+  <span class="icon">📊</span>
+  <h2>I. TỔNG QUAN TUẦN</h2>
+  <span class="meta">Số liệu hợp nhất từ 3 nền tảng · 11–17/05/2026</span>
+</div>
+
+<!-- KPI Row 1: Business metrics -->
+<div class="section-label">Kết Quả Kinh Doanh</div>
+<div class="kpi-grid">
+  <div class="kpi-card green">
+    <div class="kpi-label">Tổng GMV Tuần</div>
+    <div class="kpi-value">~17,9M <span>đ</span></div>
+    <span class="badge up">▲ Tăng tổng thể</span>
+    <div class="kpi-note">171 món · Video 87% · LIVE 13%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">GMV Video</div>
+    <div class="kpi-value">15,6M <span>đ</span></div>
+    <span class="badge up">▲ +62,32%</span>
+    <div class="kpi-note">150 món bán ra · 32 SKU</div>
+  </div>
+  <div class="kpi-card red">
+    <div class="kpi-label">GMV LIVE</div>
+    <div class="kpi-value">2,3M <span>đ</span></div>
+    <span class="badge down">▼ −82,53%</span>
+    <div class="kpi-note">21 món · 2 phiên LIVE · ~4 giờ</div>
+  </div>
+  <div class="kpi-card brown">
+    <div class="kpi-label">Followers</div>
+    <div class="kpi-value">16,280</div>
+    <span class="badge up">▲ +36 ròng</span>
+    <div class="kpi-note">+111,8% so với tuần trước</div>
+  </div>
+</div>
+
+<!-- KPI Row 2: Content metrics -->
+<div class="section-label">Hiệu Suất Nội Dung</div>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Video Mới Tuần Này</div>
+    <div class="kpi-value">10</div>
+    <span class="badge up">▲ Tích cực</span>
+    <div class="kpi-note">Series + Hướng dẫn + Short</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Lượt Xem (7 ngày)</div>
+    <div class="kpi-value">33,0K</div>
+    <span class="badge up">▲ +7,13%</span>
+    <div class="kpi-note">59K lượt xem bài đăng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Tương Tác</div>
+    <div class="kpi-value">334</div>
+    <span class="badge down">▼ −17,7%</span>
+    <div class="kpi-note">Thích · 6 bình luận · 82 chia sẻ</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Lượt Chia Sẻ</div>
+    <div class="kpi-value">82</div>
+    <span class="badge up">▲ +43,9%</span>
+    <div class="kpi-note">Tín hiệu viral cao nhất tuần</div>
+  </div>
+</div>
+
+<!-- Daily Revenue Chart -->
+<div class="section-label">Doanh Thu Theo Ngày</div>
+<div class="chart-card">
+  <h3>GMV Ghi Nhận Theo Ngày — Tuần 11–17/05/2026</h3>
+  <div class="chart-sub">
+    ⭐ <strong>15/05 cao nhất</strong> — LIVE phiên 2 chốt 1,9M đ + video mạnh &nbsp;|&nbsp;
+    Cột đậm = dữ liệu thực từ screenshot · Cột nhạt = ước tính từ tổng tuần
+  </div>
+  <div class="chart-wrap">
+    <canvas id="revenueChart"></canvas>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     II. TIKTOK STUDIO
+══════════════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="icon">🎬</span>
+  <h2>II. TIKTOK STUDIO — PHÂN TÍCH NỘI DUNG</h2>
+  <span class="meta">10 video mới · 11–17/05/2026</span>
+</div>
+
+<!-- Studio overview KPIs -->
+<div class="section-label">Tổng Quan Studio</div>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Views (10 video mới)</div>
+    <div class="kpi-value">8,726</div>
+    <span class="badge neu">—</span>
+    <div class="kpi-note">Trung bình 873 lượt/video</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Thích (10 video mới)</div>
+    <div class="kpi-value">109</div>
+    <span class="badge neu">—</span>
+    <div class="kpi-note">Avg 10,9/video</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Video Nổi Bật</div>
+    <div class="kpi-value">4,151</div>
+    <span class="badge up">▲ 47,6% tổng</span>
+    <div class="kpi-note">"Tự cải tạo phòng" 12/05</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Lượt Xem Hồ Sơ</div>
+    <div class="kpi-value">672</div>
+    <span class="badge up">▲ +0,4%</span>
+    <div class="kpi-note">Tìm kiếm 71,3% · FYP 21,2%</div>
+  </div>
+</div>
+
+<!-- Video table -->
+<div class="section-label">Danh Sách Video Đã Đăng</div>
+<div class="table-card">
+  <h3>10 Video Mới Tuần 11–17/05/2026</h3>
+  <div class="table-sub">Click tên video để xem trực tiếp trên TikTok · Sắp xếp theo ngày đăng</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tên Video</th>
+        <th>Loại</th>
+        <th>Ngày Đăng</th>
+        <th>Lượt Xem</th>
+        <th>Thích</th>
+        <th>Bình Luận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-day">
+        <td><span class="rank gold">1</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7638974918436179218" target="_blank">
+            🏆 Tự cải tạo phòng dễ lắm để LoHo chỉ cho
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-edu">Hướng dẫn</span></td>
+        <td>12/05 · 7:04 CH</td>
+        <td><strong>4,151</strong></td>
+        <td>42</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td><span class="rank silver">2</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7640062639489551623" target="_blank">
+            Series Cải tạo phòng họp | Tập 6
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-series">Series</span></td>
+        <td>15/05</td>
+        <td><strong>1,449</strong></td>
+        <td>27</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank bronze">3</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7640842399664622855" target="_blank">
+            Series Cải tạo phòng họp | Tập 7
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-series">Series</span></td>
+        <td>17/05 · 7:50 CH</td>
+        <td><strong>609</strong></td>
+        <td>9</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank">4</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7639599147451993351" target="_blank">
+            Sàn nhựa giả gỗ – Top 3 mẫu sàn dán bán chạy
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-product">Sản phẩm</span></td>
+        <td>14/05</td>
+        <td><strong>499</strong></td>
+        <td>3</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank">5</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7639325310999072018" target="_blank">
+            Series Cải tạo phòng họp | Tập 5
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-series">Series</span></td>
+        <td>13/05 · 5:43 CH</td>
+        <td><strong>468</strong></td>
+        <td>4</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank">6</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7638623130331745544" target="_blank">
+            Top 3 mẫu sàn dán bán chạy nhất
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-product">Sản phẩm</span></td>
+        <td>11/05 · 8:19 CH</td>
+        <td><strong>362</strong></td>
+        <td>4</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td><span class="rank">7</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7639581027026865416" target="_blank">
+            Lỡ sơn màu tường đậm – giờ phải làm sao?
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-edu">Hướng dẫn</span></td>
+        <td>14/05</td>
+        <td><strong>358</strong></td>
+        <td>3</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank">8</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7640346563952250119" target="_blank">
+            Kiểm tra tường trước khi sơn – Bước không thể bỏ qua
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-edu">Hướng dẫn</span></td>
+        <td>16/05 · 11:46 SA</td>
+        <td><strong>290</strong></td>
+        <td>5</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank">9</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7638460549402987784" target="_blank">
+            Series Cải tạo phòng họp | Tập 4
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-series">Series</span></td>
+        <td>11/05 · 10:30 SA</td>
+        <td><strong>296</strong></td>
+        <td>6</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><span class="rank">10</span></td>
+        <td>
+          <a class="video-link" href="https://www.tiktok.com/@lohooffice/video/7640326618442992903" target="_blank">
+            Short: Sơn tường tone nội thất
+            <span class="link-icon">↗</span>
+          </a>
+        </td>
+        <td><span class="series-tag tag-short">Short</span></td>
+        <td>16/05 · 10:29 SA</td>
+        <td><strong>244</strong></td>
+        <td>6</td>
+        <td>0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Traffic + Audience -->
+<div class="section-label">Nguồn Traffic & Đặc Điểm Người Xem</div>
+<div class="two-col">
+  <div class="info-box">
+    <h3>📊 Nguồn Lưu Lượng Video</h3>
+    <div class="source-list">
+      <div class="source-item">
+        <div class="source-header"><span class="source-name">🔍 Tìm kiếm</span><span class="source-pct">71,3%</span></div>
+        <div class="source-track"><div class="source-fill" style="width:71.3%"></div></div>
+      </div>
+      <div class="source-item">
+        <div class="source-header"><span class="source-name">✨ Đề xuất (FYP)</span><span class="source-pct">21,2%</span></div>
+        <div class="source-track"><div class="source-fill s2" style="width:21.2%"></div></div>
+      </div>
+      <div class="source-item">
+        <div class="source-header"><span class="source-name">👤 Hồ sơ cá nhân</span><span class="source-pct">7,0%</span></div>
+        <div class="source-track"><div class="source-fill s3" style="width:7%"></div></div>
+      </div>
+      <div class="source-item">
+        <div class="source-header"><span class="source-name">👥 Đã follow</span><span class="source-pct">0,5%</span></div>
+        <div class="source-track"><div class="source-fill s4" style="width:0.5%"></div></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:10px 12px;background:var(--surface2);border-radius:8px;font-size:11px;color:var(--text2)">
+      💡 <strong>71% từ tìm kiếm</strong> — SEO content mạnh. Follower chỉ 0,5% → cần kéo tương tác người đã follow.
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h3>👥 Đặc Điểm Người Theo Dõi</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:22px;font-weight:700;color:var(--brown)">62%</div>
+        <div style="font-size:11px;color:var(--text3)">Nữ giới</div>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:22px;font-weight:700;color:var(--brown)">38%</div>
+        <div style="font-size:11px;color:var(--text3)">Nam giới</div>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:22px;font-weight:700;color:var(--brown)">49%</div>
+        <div style="font-size:11px;color:var(--text3)">Tuổi 25–34</div>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:22px;font-weight:700;color:var(--brown)">99%</div>
+        <div style="font-size:11px;color:var(--text3)">Việt Nam</div>
+      </div>
+    </div>
+    <div style="padding:10px 12px;background:var(--surface2);border-radius:8px;font-size:11px;color:var(--text2)">
+      🕐 <strong>Hoạt động:</strong> 12am–3am (follower). LIVE tốt nhất 1:00 CH → Duy trì LIVE 7–9 CH, đẩy content buổi trưa.
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     III. GMV — TIKTOK SHOP FOR CREATORS
+══════════════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="icon">🛒</span>
+  <h2>III. GMV — TIKTOK SHOP FOR CREATORS</h2>
+  <span class="meta">Doanh thu ghi nhận · 11–17/05/2026</span>
+</div>
+
+<!-- GMV KPIs -->
+<div class="section-label">Tổng Quan Doanh Thu</div>
+<div class="kpi-grid-3">
+  <div class="kpi-card green">
+    <div class="kpi-label">Tổng GMV Tuần</div>
+    <div class="kpi-value">~17,9M <span>đ</span></div>
+    <span class="badge up">▲ Tăng tổng thể</span>
+    <div class="kpi-note">171 món · Video đóng góp 87%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">GMV Từ Video</div>
+    <div class="kpi-value">15,6M <span>đ</span></div>
+    <span class="badge up">▲ +62,32%</span>
+    <div class="kpi-note">150 món · 32 đơn SKU</div>
+  </div>
+  <div class="kpi-card red">
+    <div class="kpi-label">GMV Từ LIVE</div>
+    <div class="kpi-value">2,3M <span>đ</span></div>
+    <span class="badge down">▼ −82,53%</span>
+    <div class="kpi-note">21 món · 2 đơn hàng</div>
+  </div>
+</div>
+
+<!-- Top Videos by GMV -->
+<div class="section-label">Top Video Theo Doanh Thu</div>
+<div class="table-card">
+  <h3>Video Tạo Ra Nhiều Doanh Thu Nhất</h3>
+  <div class="table-sub">Xếp hạng theo GMV ghi nhận · Bao gồm video cũ có đơn trong tuần này</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tên Video</th>
+        <th>Lượt Xem</th>
+        <th>GMV</th>
+        <th>Số Món</th>
+        <th>Tỉ Lệ Chuyển Đổi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-day">
+        <td><span class="rank gold">1</span></td>
+        <td>🏆 Sàn dán keo loại 1 Loho House</td>
+        <td>1.800</td>
+        <td><strong>4,1M đ</strong></td>
+        <td>8</td>
+        <td><span class="badge up">0,44%</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank silver">2</span></td>
+        <td>Sàn dán quà tặng deal hời trong Phiên Live</td>
+        <td>934</td>
+        <td><strong>3,5M đ</strong></td>
+        <td>9</td>
+        <td><span class="badge up">0,96%</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank bronze">3</span></td>
+        <td>Liệu màu sơn nhạt có che phủ màu đậm?</td>
+        <td>6.900</td>
+        <td><strong>2,5M đ</strong></td>
+        <td>35</td>
+        <td><span class="badge up">0,51%</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank">4</span></td>
+        <td>Phòng xấu xuống cấp, đến với Loho House</td>
+        <td>10.200</td>
+        <td><strong>2,4M đ</strong></td>
+        <td>46</td>
+        <td><span class="badge up">0,45%</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank">5</span></td>
+        <td>Sơn phủ, sơn lót, sơn thú cưng khác nhau thế nào?</td>
+        <td>4.000</td>
+        <td><strong>1,3M đ</strong></td>
+        <td>19</td>
+        <td><span class="badge neu">0,48%</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank">6</span></td>
+        <td>Tự cải tạo phòng dễ lắm để LoHo chỉ cho</td>
+        <td>2.300</td>
+        <td><strong>440,7K đ</strong></td>
+        <td>10</td>
+        <td><span class="badge neu">0,43%</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank">7</span></td>
+        <td>Màu sơn tường nội thất nào đang hot?</td>
+        <td>360</td>
+        <td><strong>40,5K đ</strong></td>
+        <td>5</td>
+        <td><span class="badge neu">1,39%</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Products + Top Views -->
+<div class="section-label">Top Sản Phẩm & Video Xem Nhiều</div>
+<div class="two-col">
+  <div class="table-card" style="margin-bottom:0">
+    <h3>Top Sản Phẩm Bán Chạy</h3>
+    <div class="table-sub">Theo GMV ghi nhận tuần 11–17/05</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Sản Phẩm</th><th>GMV</th><th>Món</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank gold">1</span></td>
+          <td class="product-row"><span class="tag">Sàn</span>COMBO 1m² Sàn Nhựa Giả Gỗ</td>
+          <td><strong>663K đ</strong></td>
+          <td>6</td>
+        </tr>
+        <tr>
+          <td><span class="rank silver">2</span></td>
+          <td class="product-row"><span class="tag">Sơn</span>Combo sơn lót + sơn phủ UU ĐÃI</td>
+          <td><strong>575K đ</strong></td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td><span class="rank bronze">3</span></td>
+          <td class="product-row"><span class="tag">Tool</span>Bộ công cụ sơn Quà tặng Loho</td>
+          <td><strong>483K đ</strong></td>
+          <td>17</td>
+        </tr>
+        <tr>
+          <td><span class="rank">4</span></td>
+          <td class="product-row"><span class="tag">Sơn</span>Sơn tường tone màu nâu đất 1K</td>
+          <td><strong>347K đ</strong></td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td><span class="rank">5</span></td>
+          <td class="product-row"><span class="tag">Tool</span>Băng keo giấy chắn sơn</td>
+          <td><strong>40,5K đ</strong></td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td><span class="rank">6</span></td>
+          <td class="product-row"><span class="tag">Sơn</span>Mẫu thử 50ml sơn tường tone be</td>
+          <td><strong>26,3K đ</strong></td>
+          <td>1</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card" style="margin-bottom:0">
+    <h3>Top Video — Lượt Xem Nhiều Nhất (7 Ngày)</h3>
+    <div class="table-sub">Bao gồm video cũ vẫn đang được xem</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Tên Video</th><th>Lượt Xem</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank gold">1</span></td>
+          <td>Phòng xấu xuống cấp, đến với Loho</td>
+          <td><strong>17K</strong></td>
+        </tr>
+        <tr>
+          <td><span class="rank silver">2</span></td>
+          <td>Liệu màu sơn nhạt có che phủ màu đậm?</td>
+          <td>9.857</td>
+        </tr>
+        <tr>
+          <td><span class="rank bronze">3</span></td>
+          <td>Sơn phủ, sơn lót, sơn thú cưng</td>
+          <td>5.976</td>
+        </tr>
+        <tr>
+          <td><span class="rank">4</span></td>
+          <td>🆕 Sàn dán keo loại 1 Loho House</td>
+          <td>3.850</td>
+        </tr>
+        <tr>
+          <td><span class="rank">5</span></td>
+          <td>Lễ 30/4 sơn sửa nhà với Loho</td>
+          <td>3.408</td>
+        </tr>
+        <tr>
+          <td><span class="rank">6</span></td>
+          <td>Bảng màu sơn tone xám cực đẹp</td>
+          <td>3.384</td>
+        </tr>
+        <tr>
+          <td><span class="rank">7</span></td>
+          <td>🆕 Tự cải tạo phòng dễ lắm</td>
+          <td>2.963</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     IV. TIKTOK LIVE
+══════════════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="icon">📡</span>
+  <h2>IV. TIKTOK LIVE</h2>
+  <span class="meta">2 phiên phát sóng · 14–15/05/2026</span>
+</div>
+
+<!-- Live KPIs -->
+<div class="section-label">Tổng Quan LIVE</div>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Số Phiên LIVE</div>
+    <div class="kpi-value">2</div>
+    <span class="badge neu">— ổn định</span>
+    <div class="kpi-note">14/05 & 15/05 · ~4 giờ tổng</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Tổng Lượt Xem LIVE</div>
+    <div class="kpi-value">419</div>
+    <span class="badge neu">—</span>
+    <div class="kpi-note">131 (14/05) + 288 (15/05)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">GMV LIVE</div>
+    <div class="kpi-value">1,9M <span>đ</span></div>
+    <span class="badge neu">—</span>
+    <div class="kpi-note">Chỉ phiên 15/05 có đơn (2 đơn)</div>
+  </div>
+  <div class="kpi-card red">
+    <div class="kpi-label">vs. Tuần Trước</div>
+    <div class="kpi-value">−82%</div>
+    <span class="badge down">▼ Cần cải thiện</span>
+    <div class="kpi-note">GMV LIVE giảm mạnh</div>
+  </div>
+</div>
+
+<!-- Live session cards -->
+<div class="section-label">Chi Tiết Từng Phiên</div>
+<div class="live-grid">
+  <!-- LIVE 1: 14/5 -->
+  <div class="live-card">
+    <div class="live-badge">● LIVE 1</div>
+    <h4>LOHO HOUSE Sơn nội thất &amp; Sàn dán</h4>
+    <div class="live-date">📅 14/05/2026 · 7:00 CH · Thời lượng: 2 giờ 2 phút</div>
+    <div class="live-stats">
+      <div class="live-stat-item">
+        <div class="live-stat-value">131</div>
+        <div class="live-stat-label">Lượt xem</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">61</div>
+        <div class="live-stat-label">Người duy nhất</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">6</div>
+        <div class="live-stat-label">PCU cao nhất</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">4,9K</div>
+        <div class="live-stat-label">Thích</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">31</div>
+        <div class="live-stat-label">Bình luận</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">5m29s</div>
+        <div class="live-stat-label">Xem TB</div>
+      </div>
+    </div>
+    <div class="live-highlight" style="margin-top:12px">
+      <div>
+        <div class="gmv-amount" style="color:var(--text3)">0 đ</div>
+        <div class="gmv-label">GMV · 0 đơn hàng</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:16px;font-weight:700;color:var(--green)">35,16%</div>
+        <div style="font-size:10px;color:var(--text3)">CTR LIVE — Tốt</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:var(--text3)">
+      <strong style="color:var(--text2)">Nguồn xem:</strong> Tìm kiếm 40,3% · Khác 20,9% · Nút LIVE 17,8%
+    </div>
+    <div style="margin-top:6px;padding:8px 10px;background:#EBF5EE;border-radius:8px;font-size:11px;color:var(--green)">
+      ✅ TikTok đánh giá: <strong>Xuất sắc</strong> (3/4 tiêu chí) · Cần cải thiện: Phông nền sáng tạo
+    </div>
+  </div>
+
+  <!-- LIVE 2: 15/5 -->
+  <div class="live-card" style="border-color:var(--accent2)">
+    <div class="live-badge" style="background:#B7791F">● LIVE 2 ⭐ Tốt nhất tuần</div>
+    <h4>LOHO HOUSE</h4>
+    <div class="live-date">📅 15/05/2026 · 7:31 CH · Thời lượng: 2 giờ 1 phút</div>
+    <div class="live-stats">
+      <div class="live-stat-item" style="background:#FEF3C7">
+        <div class="live-stat-value" style="color:#B7791F">288</div>
+        <div class="live-stat-label">Lượt xem</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">185</div>
+        <div class="live-stat-label">Người duy nhất</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">8</div>
+        <div class="live-stat-label">PCU cao nhất</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">1,9K</div>
+        <div class="live-stat-label">Thích</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">51</div>
+        <div class="live-stat-label">Bình luận</div>
+      </div>
+      <div class="live-stat-item">
+        <div class="live-stat-value">1m40s</div>
+        <div class="live-stat-label">Xem TB</div>
+      </div>
+    </div>
+    <div class="live-highlight" style="margin-top:12px">
+      <div>
+        <div class="gmv-amount" style="color:#B7791F">1,9M đ</div>
+        <div class="gmv-label">GMV · 2 đơn hàng</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:16px;font-weight:700;color:var(--brown2)">+2 follower</div>
+        <div style="font-size:10px;color:var(--text3)">Follower mới từ LIVE</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:var(--text3)">
+      <strong style="color:var(--text2)">Nguồn xem:</strong> Bảng tin FYP 57,3% · Tìm kiếm 14,2% · Nút LIVE 11,9%
+    </div>
+    <div style="margin-top:6px;padding:8px 10px;background:#FEF3C7;border-radius:8px;font-size:11px;color:#B7791F">
+      ⭐ Phiên hiệu quả nhất tuần · Điểm yếu: Phông nền sáng tạo (xếp sau 95% creators)
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     V. ĐÁNH GIÁ & KẾ HOẠCH
+══════════════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="icon">🎯</span>
+  <h2>V. ĐÁNH GIÁ & KẾ HOẠCH TUẦN TỚI</h2>
+  <span class="meta">Điểm mạnh · Điểm yếu · Next actions 18–24/05</span>
+</div>
+
+<!-- Assessment -->
+<div class="section-label">Phân Tích Điểm Mạnh – Điểm Yếu</div>
+<div class="assess-card">
+  <h3>🎯 Tổng Kết Tuần 11–17/05/2026</h3>
+  <div class="assess-grid">
+    <div class="assess-item">
+      <div class="assess-icon">✅</div>
+      <div class="assess-content">
+        <h5>Sản lượng video cao — 10 video/tuần</h5>
+        <p>Đây là mức tần suất rất tốt. 4 tập trong series cải tạo phòng họp, 2 video sản phẩm sàn dán, 2 hướng dẫn kỹ thuật, 1 short và 1 tập Tập 7. Nội dung đa dạng, có cả giáo dục + bán hàng.</p>
+      </div>
+    </div>
+    <div class="assess-item">
+      <div class="assess-icon">📈</div>
+      <div class="assess-content">
+        <h5>GMV Video tăng +62% — Doanh thu video mạnh</h5>
+        <p>15,6M đ từ video, tăng 62,32%. Video cũ ("Phòng xấu", "Sơn nhạt che đậm") vẫn tiếp tục mang đơn. Tỷ lệ chuyển đổi từ video sàn dán rất cao (0,44–0,96%).</p>
+      </div>
+    </div>
+    <div class="assess-item">
+      <div class="assess-icon">⚠️</div>
+      <div class="assess-content">
+        <h5>GMV LIVE giảm −82,53%</h5>
+        <p>Phiên 14/05 không ra đơn nào dù có 131 người xem. Phiên 15/05 chốt được 1,9M nhưng chỉ 2 đơn. Nguyên nhân chính: phông nền sáng tạo kém (bottom 95%), cần cải thiện staging sản phẩm.</p>
+      </div>
+    </div>
+    <div class="assess-item">
+      <div class="assess-icon">💡</div>
+      <div class="assess-content">
+        <h5>Video "Tự cải tạo phòng" vượt trội rõ rệt</h5>
+        <p>4,151 views — cao gấp 4,7x video kế tiếp. Format hướng dẫn thực tiễn + gắn sản phẩm đang work tốt nhất. Cần nhân bản công thức này cho các video tiếp theo.</p>
+      </div>
+    </div>
+    <div class="assess-item">
+      <div class="assess-icon">🔍</div>
+      <div class="assess-content">
+        <h5>Traffic 71% từ tìm kiếm — SEO tốt, FYP cần đẩy</h5>
+        <p>Kênh có lợi thế tìm kiếm nhờ từ khoá sơn/cải tạo/sàn nhựa. FYP 21,2% còn thấp — cần nội dung hook 3 giây mạnh hơn để thuật toán phân phối rộng hơn.</p>
+      </div>
+    </div>
+    <div class="assess-item">
+      <div class="assess-icon">📊</div>
+      <div class="assess-content">
+        <h5>Followers tăng tốt (+36/tuần) nhưng engagement thấp</h5>
+        <p>Thích giảm 17,7%, bình luận rất ít. 10 video mới nhưng chỉ có 6 bình luận tổng — cần kêu gọi tương tác rõ hơn (hỏi câu hỏi trong video, CTA comment).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Next Actions -->
+<div class="section-label">Kế Hoạch Hành Động</div>
+<div class="actions-card">
+  <h3>🚀 Next Actions — Tuần 18–24/05/2026</h3>
+  <div class="action-list">
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div class="action-content">
+        <div class="action-tag video">VIDEO</div>
+        <h5>Nhân bản format "Tự cải tạo phòng" — công thức đang work</h5>
+        <p>Video 12/05 đạt 4,151 views — cao nhất tuần. Format: vấn đề cụ thể → hướng dẫn step-by-step → gắn sản phẩm Loho. Áp dụng cho chủ đề: trét bột bả, che khuyết điểm tường, chọn màu sơn theo phong cách nhà.</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div class="action-content">
+        <div class="action-tag live">LIVE</div>
+        <h5>Cải thiện phông nền LIVE — đang xếp sau 95% creators</h5>
+        <p>TikTok chỉ rõ đây là điểm yếu nhất của cả 2 phiên. Đầu tư backdrop sản phẩm, sắp xếp góc quay chuyên nghiệp. Mục tiêu: nâng từ bottom 5% lên top 50%. Giữ nguyên khung giờ 7:00–9:00 CH.</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div class="action-content">
+        <div class="action-tag live">LIVE</div>
+        <h5>Chuẩn bị script chốt đơn rõ ràng — mục tiêu ≥ 5 đơn/phiên</h5>
+        <p>Phiên 15/05 chốt 2 đơn từ 185 người xem duy nhất. Tỷ lệ quá thấp. Cần: sản phẩm mồi giá thấp để kéo đơn đầu tiên → upsell combo, giới thiệu deal limited trong LIVE, CTA rõ ràng mỗi 10–15 phút.</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">4</div>
+      <div class="action-content">
+        <div class="action-tag shop">SHOP</div>
+        <h5>Làm video riêng cho sản phẩm top GMV — bộ công cụ sơn 17 món</h5>
+        <p>"Bộ công cụ sơn quà tặng" bán 17 món (nhiều nhất) nhưng chưa có video riêng. Video hướng dẫn sử dụng từng món trong bộ kit sẽ vừa giáo dục vừa convert trực tiếp. Kết hợp với Series cải tạo phòng.</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">5</div>
+      <div class="action-content">
+        <div class="action-tag content">CONTENT</div>
+        <h5>Thêm CTA tương tác trong video — kéo bình luận và chia sẻ</h5>
+        <p>Chỉ 6 bình luận trên 10 video — quá ít. Kết thúc mỗi video bằng câu hỏi cụ thể: "Nhà bạn đang dùng màu sơn gì?", "Bạn từng gặp vấn đề này chưa?". Lượt chia sẻ đang +43,9% — tiếp tục đẩy format "mẹo hữu ích" để kéo share.</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">6</div>
+      <div class="action-content">
+        <div class="action-tag video">VIDEO</div>
+        <h5>Tăng tỷ lệ FYP — tối ưu hook 3 giây đầu</h5>
+        <p>FYP hiện 21,2%, muốn tăng cần hook mạnh hơn: bắt đầu bằng kết quả ấn tượng (căn phòng sau cải tạo), câu hỏi gây tò mò, hoặc "reveal" trước/sau. Duy trì dùng hashtag niche + trending kết hợp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  Báo cáo tổng hợp từ TikTok Studio, TikTok Shop for Creators &amp; LIVE Analytics · LOHO HOUSE (@lohooffice) · Tuần 11–17/05/2026
+</div>
+
+<script>
+// ── DAILY REVENUE CHART ──
+const ctx = document.getElementById('revenueChart').getContext('2d');
+
+const labels = ['11/05 (CN)', '12/05 (T2)', '13/05 (T3)', '14/05 (T4)', '15/05 (T5)★', '16/05 (T6)', '17/05 (T7)'];
+const dataVideo = [2600, 2100, 2200, 2200, 2700, 1900, 850];
+const dataLive  = [200,  200,  300,  300,  1900, 100,  70];
+const isActual  = [true, true, false, false, true, false, true];
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'GMV Video (nghìn đ)',
+        data: dataVideo,
+        backgroundColor: (ctx) => {
+          const i = ctx.dataIndex;
+          if (i === 4) return 'rgba(196,149,106,0.95)';
+          return isActual[i] ? 'rgba(196,149,106,0.75)' : 'rgba(196,149,106,0.38)';
+        },
+        borderColor: (ctx) => {
+          const i = ctx.dataIndex;
+          if (i === 4) return '#B87340';
+          return isActual[i] ? 'rgba(196,149,106,0.9)' : 'transparent';
+        },
+        borderWidth: (ctx) => isActual[ctx.dataIndex] ? 2 : 0,
+        borderRadius: 6,
+        borderSkipped: false,
+        stack: 'stack',
+      },
+      {
+        label: 'GMV LIVE (nghìn đ)',
+        data: dataLive,
+        backgroundColor: (ctx) => {
+          const i = ctx.dataIndex;
+          if (i === 4) return 'rgba(192,97,75,0.95)';
+          return isActual[i] ? 'rgba(192,97,75,0.6)' : 'rgba(192,97,75,0.22)';
+        },
+        borderColor: (ctx) => ctx.dataIndex === 4 ? '#C0614B' : 'transparent',
+        borderWidth: (ctx) => ctx.dataIndex === 4 ? 2 : 0,
+        borderRadius: 6,
+        borderSkipped: false,
+        stack: 'stack',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top', align: 'start',
+        labels: {
+          font: { family: "'Be Vietnam Pro', sans-serif", size: 11 },
+          color: '#7A6555', boxWidth: 12, boxHeight: 12,
+          borderRadius: 4, padding: 16, usePointStyle: true, pointStyle: 'rectRounded',
+        }
+      },
+      tooltip: {
+        backgroundColor: '#3D2B1F',
+        titleFont: { family: "'Be Vietnam Pro', sans-serif", size: 12, weight: '600' },
+        bodyFont:  { family: "'Be Vietnam Pro', sans-serif", size: 11 },
+        padding: 12, cornerRadius: 8,
+        callbacks: {
+          label: (item) => {
+            const val = item.raw;
+            const flag = isActual[item.dataIndex] ? '' : ' (ước tính)';
+            return ` ${item.dataset.label}: ${val.toLocaleString('vi-VN')}K đ${flag}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+        grid: { display: false },
+        ticks: { font: { family: "'Be Vietnam Pro', sans-serif", size: 11 }, color: '#B09A86' }
+      },
+      y: {
+        stacked: true,
+        grid: { color: '#F0E8DC', drawBorder: false },
+        ticks: {
+          font: { family: "'Be Vietnam Pro', sans-serif", size: 11 }, color: '#B09A86',
+          callback: (v) => v + 'K đ'
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
